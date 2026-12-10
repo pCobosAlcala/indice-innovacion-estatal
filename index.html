@@ -94,11 +94,12 @@
     <h1>Índice estatal de innovación 2025</h1>
     <p class="sub">Sistemas regionales de innovación en México</p>
     <p class="lead" id="lead"></p>
+    <p class="lead" style="margin-top:10px"><a href="dinamicas.html">Ver cómo cambiaron de 2021 a 2025 las variables que se pueden seguir en el tiempo</a></p>
   </div>
 </header>
 <nav aria-label="Secciones"><div class="wrap">
   <a href="#mapa">Mapa</a><a href="#ranking">Ranking</a><a href="#estado">Ficha por estado</a>
-  <a href="#comparar">Comparar estados</a><a href="#pesos">Simulador de pesos</a><a href="#metodologia">Metodología y datos</a>
+  <a href="#comparar">Comparar estados</a><a href="#pesos">Simulador de pesos</a><a href="#metodologia">Metodología y datos</a><a href="dinamicas.html">Dinámicas temporales</a>
 </div></nav>
 
 <main class="wrap">
@@ -280,7 +281,7 @@ const DATA = {"states":[{"cve":1,"nombre":"Aguascalientes","grupo":"Líder","gen
     const col = RCOLS.find(c => c.k === rsort);
     const rows = [...S].sort((a, b) => { const x = col.v(a), y = col.v(b); return typeof x === 'string' ? x.localeCompare(y, 'es') : x - y; });
     document.getElementById('rank').innerHTML =
-      '<thead><tr>' + RCOLS.map(c => `<th scope="col"${c.num ? ' class="num"' : ''} aria-sort="${c.k === rsort ? (c.k === 'nombre' ? 'ascending' : 'descending') : 'none'}"><button type="button" class="thbtn" data-k="${c.k}">${c.t}${c.k === rsort ? ' ▾' : ''}</button></th>`).join('') + '</tr></thead><tbody>' +
+      '<thead><tr>' + RCOLS.map(c => `<th scope="col"${c.num ? ' class="num"' : ''} aria-sort="${c.k === rsort ? (['nombre', 'lugar', 'grupo'].includes(c.k) ? 'ascending' : 'descending') : 'none'}"><button type="button" class="thbtn" data-k="${c.k}">${c.t}${c.k === rsort ? ' ▾' : ''}</button></th>`).join('') + '</tr></thead><tbody>' +
       rows.map(s => `<tr class="clk" data-cve="${s.cve}">` + RCOLS.map(c => `<td${c.num ? ' class="num"' : ''}>${c.show(s)}</td>`).join('') + '</tr>').join('') + '</tbody>';
   }
   document.getElementById('rank').addEventListener('click', e => {
